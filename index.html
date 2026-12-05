@@ -2,145 +2,178 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>SAMO — Global Super-App</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f131c">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-  body{background:#07090e;color:#fff;display:flex;justify-content:center;height:100dvh;overflow:hidden}
-  .app{width:100%;max-width:450px;background:#0f131c;height:100dvh;display:flex;flex-direction:column;position:relative}
-  .header{padding:12px 16px;background:#0f131c;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c2230}
-  .logo{font-size:24px;font-weight:900;color:#00f2fe}
-  .lang-btn{background:#162436;color:#00f2fe;border:1px solid #00f2fe;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700}
-  .screen{flex:1;overflow-y:auto;display:none;padding-bottom:80px}
-  .screen.active{display:block}
-  .stories{display:flex;gap:12px;padding:12px 15px;overflow-x:auto;border-bottom:1px solid #1c2230}
-  .story{text-align:center;min-width:60px}
-  .ring{width:54px;height:54px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#f093fb,#00f2fe);margin:0 auto 4px}
-  .s-img{width:100%;height:100%;border-radius:50%;background:#1c2230;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:13px}
-  .story span{font-size:11px;color:#94a3b8}
-  .post{border-bottom:1px solid #1c2230;padding:15px}
-  .p-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-  .ava{width:38px;height:38px;border-radius:50%;background:#00f2fe;color:#000;display:flex;align-items:center;justify-content:center;font-weight:800}
-  .media-box{width:100%;min-height:220px;border-radius:16px;background:#161b28;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:12px;overflow:hidden;position:relative;text-align:center;padding:18px}
-  .media-box img,.media-box video{width:100%;max-height:340px;object-fit:cover;border-radius:12px}
-  .ai-pill{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.8);padding:4px 10px;border-radius:12px;font-size:11px;color:#00f2fe}
-  .actions{display:flex;gap:20px}
-  .act-btn{background:none;border:none;color:#cbd5e1;font-size:14px}
-  .act-btn.liked{color:#f5576c;font-weight:bold}
-  .upload-box{padding:20px;text-align:center}
-  .file-label{display:block;border:2px dashed #00f2fe;border-radius:16px;padding:30px 15px;margin:15px 0;color:#00f2fe;font-weight:bold}
-  .caption-input{width:100%;padding:12px;border-radius:12px;border:1px solid #262f42;background:#161b28;color:#fff;margin-bottom:15px}
-  .primary-btn{width:100%;background:#00f2fe;color:#000;border:none;padding:14px;border-radius:14px;font-weight:800;font-size:15px}
-  .chat-box{display:flex;flex-direction:column;height:100%;padding:15px}
-  .messages{flex:1;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
-  .msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:14px}
-  .in{background:#1c2230;align-self:flex-start}
-  .out{background:#00f2fe;color:#000;align-self:flex-end}
-  .input-row{display:flex;gap:8px;margin-top:10px}
-  .input-row input{flex:1;padding:12px;border-radius:20px;border:none;background:#1c2230;color:#fff}
-  .send-btn{background:#00f2fe;border:none;color:#000;font-weight:bold;padding:0 18px;border-radius:20px}
-  .prof-head{text-align:center;padding:20px;border-bottom:1px solid #1c2230}
-  .prof-ava{width:75px;height:75px;border-radius:50%;background:linear-gradient(45deg,#f093fb,#00f2fe);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#000}
-  .stats{display:flex;justify-content:space-around;margin-top:15px}
-  .wallet{margin:15px;padding:18px;border-radius:18px;background:#161b28;border:1px solid #2d3a52}
-  .modal{display:none;position:fixed;inset:0;background:rgba(7,9,14,0.96);z-index:50;padding:20px;flex-direction:column}
-  .modal.open{display:flex}
-  .lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow-y:auto;margin-top:15px}
-  .l-item{background:#161b28;padding:10px;border-radius:10px;font-size:13px;border:1px solid #242c3d;text-align:center}
-  .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:450px;height:65px;background:#0f131c;border-top:1px solid #1c2230;display:flex;justify-content:space-around;align-items:center;z-index:30}
-  .nav button{background:none;border:none;color:#64748b;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}
-  .nav button.active{color:#00f2fe;font-weight:700}
-  .nav span.ico{font-size:20px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+:root{--bg:#0b0e14;--card:#141923;--brd:#202736;--txt:#fff;--sub:#8b9bb4;--acc:#00f2fe}
+body.light{--bg:#f1f5f9;--card:#fff;--brd:#cbd5e1;--txt:#0f172a;--sub:#475569;--acc:#0284c7}
+body{background:var(--bg);color:var(--txt);display:flex;justify-content:center;height:100dvh;overflow:hidden}
+.app{width:100%;max-width:450px;background:var(--bg);height:100dvh;display:flex;flex-direction:column;position:relative}
+.hdr{padding:12px 15px;background:var(--card);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--brd)}
+.logo{font-size:22px;font-weight:900;color:var(--acc)}
+.pill{background:rgba(0,242,254,.12);color:var(--acc);border:1px solid var(--acc);padding:5px 10px;border-radius:15px;font-size:11px;font-weight:700}
+.scr{flex:1;overflow-y:auto;display:none;padding-bottom:75px}
+.scr.act{display:block}
+.sts{display:flex;gap:10px;padding:10px 14px;overflow-x:auto;border-bottom:1px solid var(--brd)}
+.st{text-align:center;min-width:56px}
+.rng{width:50px;height:50px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#f093fb,var(--acc));margin:0 auto 3px}
+.simg{width:100%;height:100%;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.st span{font-size:10px;color:var(--sub)}
+.post{border-bottom:1px solid var(--brd);padding:14px}
+.phd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ava{width:36px;height:36px;border-radius:50%;background:var(--acc);color:#000;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.mbox{width:100%;min-height:190px;border-radius:14px;background:var(--card);border:1px solid var(--brd);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:10px;overflow:hidden;position:relative;text-align:center;padding:15px}
+.mbox img,.mbox video{width:100%;max-height:320px;object-fit:cover;border-radius:10px}
+.aip{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.8);padding:3px 8px;border-radius:10px;font-size:10px;color:#00f2fe}
+.acts{display:flex;gap:16px}
+.abtn{background:none;border:none;color:var(--sub);font-size:13px;font-weight:600}
+.abtn.liked{color:#f5576c}
+.sbar{padding:10px 14px;background:var(--card)}
+.sbar input{width:100%;padding:9px 12px;border-radius:16px;border:1px solid var(--brd);background:var(--bg);color:var(--txt);font-size:13px}
+.flds{display:flex;gap:12px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--brd);font-size:13px;font-weight:600;color:var(--sub)}
+.flds span.act{color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:3px}
+.citem{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--brd)}
+.cinf{flex:1;min-width:0}
+.ctop{display:flex;justify-content:space-between;font-size:14px}
+.cmsg{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bdg{background:var(--acc);color:#000;font-size:11px;font-weight:800;padding:2px 6px;border-radius:10px}
+.cwin{display:none;flex-direction:column;height:100%}
+.cwin.open{display:flex}
+.msgs{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.msg{max-width:80%;padding:9px 12px;border-radius:14px;font-size:14px}
+.in{background:var(--card);border:1px solid var(--brd);align-self:flex-start}
+.out{background:var(--acc);color:#000;align-self:flex-end}
+.irow{display:flex;gap:8px;padding:10px;background:var(--card);border-top:1px solid var(--brd)}
+.irow input{flex:1;padding:10px;border-radius:18px;border:1px solid var(--brd);background:var(--bg);color:var(--txt)}
+.box{padding:16px}
+.flbl{display:block;border:2px dashed var(--acc);border-radius:14px;padding:26px 12px;margin:12px 0;text-align:center;color:var(--acc);font-weight:700}
+.inpf{width:100%;padding:11px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);margin-bottom:12px}
+.btnm{width:100%;background:var(--acc);color:#000;border:none;padding:12px;border-radius:12px;font-weight:800;font-size:14px}
+.idc{margin:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#0284c7,#00f2fe);color:#000}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:14px;border-bottom:1px solid var(--brd);font-size:14px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:450px;height:60px;background:var(--card);border-top:1px solid var(--brd);display:flex;justify-content:space-around;align-items:center;z-index:30}
+.nav button{background:none;border:none;color:var(--sub);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button.act{color:var(--acc);font-weight:700}
+.nav span.ico{font-size:18px}
+.mdl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;padding:20px;flex-direction:column}
+.mdl.open{display:flex}
+.litm{background:var(--card);padding:12px;border-radius:10px;margin-bottom:8px;border:1px solid var(--brd);text-align:center;font-weight:600}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="header">
+  <div class="hdr">
     <div class="logo">SAMO</div>
-    <button class="lang-btn" onclick="openLangs()">🌐 <span id="cur-lang">O'zbekcha</span> (350 тил)</button>
-  </div>
-  <div id="feed" class="screen active">
-    <div class="stories">
-      <div class="story" onclick="tab('upload')"><div class="ring"><div class="s-img">+</div></div><span>Сиз</span></div>
-      <div class="story"><div class="ring"><div class="s-img">UZ</div></div><span>Toshkent</span></div>
-      <div class="story"><div class="ring"><div class="s-img">US</div></div><span>New York</span></div>
-      <div class="story"><div class="ring"><div class="s-img">JP</div></div><span>Tokyo</span></div>
+    <div style="display:flex;gap:6px">
+      <button class="pill" onclick="pickContacts()">👥 Контактлар</button>
+      <button class="pill" onclick="document.getElementById('lmdl').classList.add('open')">🌐 <span id="clang">O'zbekcha</span></button>
     </div>
-    <div id="posts-container">
+  </div>
+
+  <div id="feed" class="scr act">
+    <div class="sts">
+      <div class="st" onclick="tab('upload')"><div class="rng"><div class="simg">+</div></div><span>Сиз</span></div>
+      <div class="st"><div class="rng"><div class="simg">UZ</div></div><span>Toshkent</span></div>
+      <div class="st"><div class="rng"><div class="simg">US</div></div><span>New York</span></div>
+      <div class="st"><div class="rng"><div class="simg">RU</div></div><span>Москва</span></div>
+    </div>
+    <div id="pcont">
       <div class="post">
-        <div class="p-head"><div class="ava">SM</div><div><b>SAMO_Global ✅</b><div style="font-size:11px;color:#64748b">AI Voice Dubbing</div></div></div>
-        <div class="media-box">
-          <div class="ai-pill">🎙️ Овоз: <span class="post-lang-label">O'zbekcha</span></div>
-          <div style="font-size:40px;margin-bottom:8px">🌍</div>
-          <h3>350 тилда жонли овоз билан сўзлашувчи ягона тармоқ!</h3>
-          <p style="font-size:13px;color:#94a3b8;margin-top:6px">Сиз ўз тилингизда видео оласиз — бутун дунё уни сизнинг овозингизда эшитади.</p>
+        <div class="phd"><div class="ava">SM</div><div><b>SAMO_Official ✅</b><div style="font-size:11px;color:var(--sub)">350 Languages AI Dubbing</div></div></div>
+        <div class="mbox">
+          <div class="aip">🎙️ <span class="plang">O'zbekcha</span></div>
+          <div style="font-size:36px;margin-bottom:6px">🌍</div>
+          <h3>YouTube, Telegram ва WhatsApp ягона SAMO ичида!</h3>
+          <p style="font-size:12px;color:var(--sub);margin-top:5px">350 тилда жонли овоз, папкалар, контактлар ва Рақамли ID.</p>
         </div>
-        <div class="actions">
-          <button class="act-btn" onclick="like(this)">❤️ <span>54.8K</span></button>
-          <button class="act-btn" onclick="tab('chat')">💬 <span>3.2K</span></button>
-          <button class="act-btn">🚀 <span>Улашиш</span></button>
+        <div class="acts">
+          <button class="abtn" onclick="like(this)">❤️ <span>82.4K</span></button>
+          <button class="abtn" onclick="tab('chat')">💬 <span>4.1K</span></button>
+          <button class="abtn" onclick="alert('📞 AI Овозли қўнғироқ бошланди!')">📞 <span>Қўнғироқ</span></button>
         </div>
       </div>
     </div>
   </div>
-  <div id="upload" class="screen">
-    <div class="upload-box">
-      <h3>🎬 Янги Reels ёки Расм юклаш</h3>
-      <label class="file-label">
-        <input type="file" id="file-input" accept="image/*,video/*" style="display:none" onchange="previewFile()">
-        <div id="file-preview-text">📁 Галереядан видео ёки расм танланг</div>
-      </label>
-      <input type="text" id="post-caption" class="caption-input" placeholder="Изоҳ ёзинг...">
-      <button class="primary-btn" onclick="publishPost()">🚀 Дунёга улашиш (350 тил)</button>
-    </div>
-  </div>
-  <div id="chat" class="screen">
-    <div class="chat-box">
-      <div style="padding-bottom:10px;border-bottom:1px solid #1c2230;margin-bottom:10px"><b>💬 SAMO Global Мессенжер</b></div>
-      <div class="messages" id="msgs"><div class="msg in">Салом! Исталган тилда ёзинг!</div></div>
-      <div class="input-row"><input id="inp" placeholder="Хабар ёзинг..."><button class="send-btn" onclick="send()">Юбориш</button></div>
-    </div>
-  </div>
-  <div id="profile" class="screen">
-    <div class="prof-head">
-      <div class="prof-ava">S</div>
-      <h3>@samo_founder ✅</h3>
-      <div class="stats">
-        <div><b>480K</b><br><span style="font-size:11px;color:#64748b">Обуначи</span></div>
-        <div><b>5.2M</b><br><span style="font-size:11px;color:#64748b">Лайклар</span></div>
-        <div><b>18</b><br><span style="font-size:11px;color:#64748b">Видеолар</span></div>
+
+  <div id="chat" class="scr">
+    <div id="clist">
+      <div class="sbar"><input id="csrch" placeholder="🔍 Чат ва контактларни қидириш..." oninput="rChats()"></div>
+      <div class="flds">
+        <span class="act" onclick="sFld(this,'all')">Ҳаммаси</span>
+        <span onclick="sFld(this,'personal')">Шахсий</span>
+        <span onclick="sFld(this,'channels')">Каналлар</span>
+        <span onclick="sFld(this,'saved')">Избранное</span>
       </div>
+      <div id="ccont"></div>
     </div>
-    <div class="wallet">
-      <div style="font-size:12px;color:#94a3b8">SAMO Монетизация баланси</div>
-      <div style="font-size:26px;font-weight:800;color:#00f2fe;margin:5px 0">$3,850.00</div>
-      <div style="font-size:11px;color:#cbd5e1">💳 Visa / Mastercard / Uzcard / Humo</div>
+    <div id="croom" class="cwin">
+      <div style="padding:10px 14px;background:var(--card);border-bottom:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;align-items:center;gap:10px">
+          <button onclick="cChat()" style="background:none;border:none;color:var(--acc);font-size:18px;font-weight:bold">←</button>
+          <b id="rtitle">Чат</b>
+        </div>
+        <button onclick="alert('📞 SAMO AI Овозли қўнғироқ!')" style="background:none;border:none;font-size:18px">📞</button>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="irow"><input id="inp" placeholder="Хабар ёзинг..."><button class="pill" style="padding:0 14px" onclick="send()">➤</button></div>
     </div>
   </div>
-  <div id="lang-modal" class="modal">
-    <div style="display:flex;justify-content:space-between"><b>🌐 Тилни танланг (350 тил)</b><button onclick="closeLangs()" style="background:none;border:none;color:#fff;font-size:20px">✕</button></div>
-    <div class="lang-grid" id="lang-list"></div>
+
+  <div id="upload" class="scr">
+    <div class="box">
+      <h3>🎬 Янги Видео ёки Статус</h3>
+      <label class="flbl"><input type="file" id="finp" accept="image/*,video/*" style="display:none" onchange="pFile()"><div id="fprev">📁 Галереядан видео ёки расм танланг</div></label>
+      <input type="text" id="pcap" class="inpf" placeholder="Изоҳ ёзинг...">
+      <button class="btnm" onclick="pubPost()">🚀 Лентага жойлаш (350 тил)</button>
+    </div>
   </div>
+
+  <div id="profile" class="scr">
+    <div class="idc">
+      <div style="font-size:11px;font-weight:700">SAMO РАҚАМЛИ ID (ЦИФРОВОЙ ID)</div>
+      <h2 style="margin:4px 0">ID: 770-894-210</h2>
+      <div style="font-size:12px;font-weight:600">@samo_founder ✅ • Баланс: $3,850</div>
+    </div>
+    <div style="padding:0 14px 8px;font-size:12px;font-weight:700;color:var(--sub)">⚙️ ИЧКИ СОЗЛАМАЛАР (НАСТРОЙКА)</div>
+    <div class="srow" onclick="document.getElementById('lmdl').classList.add('open')"><span>🌐 Илова тилини ўзгартириш</span><b id="slang" style="color:var(--acc)">O'zbekcha ›</b></div>
+    <div class="srow" onclick="pickContacts()"><span>👥 Телефон контактларини улаш</span><b style="color:var(--acc)">Улаш ›</b></div>
+    <div class="srow" onclick="document.body.classList.toggle('light')"><span>🌓 Кундузги / Тунги режим</span><b style="color:var(--acc)">Алмаштириш ›</b></div>
+    <div class="srow" onclick="t2FA()"><span>🔐 Икки босқичли ҳимоя (2FA)</span><b id="fa" style="color:#10b981">Ёқилган ✓</b></div>
+  </div>
+
+  <div id="lmdl" class="mdl">
+    <div style="display:flex;justify-content:space-between;margin-bottom:14px"><b>🌐 Тилни танланг (350 тил)</b><button onclick="document.getElementById('lmdl').classList.remove('open')" style="background:none;border:none;color:#fff;font-size:20px">✕</button></div>
+    <div class="litm" onclick="setAppLang('uz')">🇺🇿 O'zbekcha (Ўзбек тили)</div>
+    <div class="litm" onclick="setAppLang('ru')">🇷🇺 Русский язык</div>
+    <div class="litm" onclick="setAppLang('en')">🇺🇸 English (350 Languages)</div>
+    <div style="text-align:center;font-size:12px;color:var(--acc);margin-top:10px">+ Яна 347 та тил AI овозли таржимада фаол</div>
+  </div>
+
   <div class="nav">
-    <button id="b-feed" class="active" onclick="tab('feed')"><span class="ico">🎬</span><span>Лента</span></button>
-    <button id="b-upload" onclick="tab('upload')"><span class="ico">➕</span><span>Қўшиш</span></button>
-    <button id="b-chat" onclick="tab('chat')"><span class="ico">💬</span><span>Чат</span></button>
-    <button id="b-profile" onclick="tab('profile')"><span class="ico">👤</span><span>Профиль</span></button>
+    <button id="b-feed" class="act" onclick="tab('feed')"><span class="ico">🎬</span><span id="nf">Лента</span></button>
+    <button id="b-chat" onclick="tab('chat')"><span class="ico">💬</span><span id="nc">Чатлар</span></button>
+    <button id="b-upload" onclick="tab('upload')"><span class="ico">➕</span><span id="nu">Қўшиш</span></button>
+    <button id="b-profile" onclick="tab('profile')"><span class="ico">🆔</span><span id="np">ID / Созлама</span></button>
   </div>
 </div>
 <script>
-const langs=["O'zbekcha","English (US)","Русский","العربية (Arabic)","Español","中文 (Chinese)","हिन्दी (Hindi)","Türkçe","Français","Deutsch","日本語 (Japanese)","한국어 (Korean)","Қазақша","Кыргызча","Тоҷикӣ"];
-let curLang="O'zbekcha",mediaHTML='';
-function openLangs(){document.getElementById('lang-list').innerHTML=langs.map(l=>`<div class="l-item" onclick="setLang('${l}')">🎙️ ${l}</div>`).join('')+`<div class="l-item" style="grid-column:span 2;color:#00f2fe">+ Яна 335 та тил AI базасида фаол</div>`;document.getElementById('lang-modal').classList.add('open')}
-function closeLangs(){document.getElementById('lang-modal').classList.remove('open')}
-function setLang(l){curLang=l;document.getElementById('cur-lang').innerText=l;document.querySelectorAll('.post-lang-label').forEach(e=>e.innerText=l);closeLangs()}
-function tab(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('b-'+id).classList.add('active')}
-function like(b){b.classList.toggle('liked');b.querySelector('span').innerText=b.classList.contains('liked')?'54.9K':'54.8K'}
-function previewFile(){const f=document.getElementById('file-input').files[0];if(!f)return;const u=URL.createObjectURL(f);mediaHTML=f.type.startsWith('video/')?`<video src="${u}" controls autoplay muted loop></video>`:`<img src="${u}">`;document.getElementById('file-preview-text').innerText='✅ '+f.name}
-function publishPost(){const c=document.getElementById('post-caption').value.trim()||'Янги видео!';const m=mediaHTML||`<h3>${c}</h3>`;document.getElementById('posts-container').insertAdjacentHTML('afterbegin',`<div class="post"><div class="p-head"><div class="ava">S</div><div><b>@samo_founder ✅</b><div style="font-size:11px;color:#64748b">Ҳозиргина</div></div></div><div class="media-box"><div class="ai-pill">🎙️ <span class="post-lang-label">${curLang}</span></div>${m}</div><p style="margin-bottom:10px">${c}</p><div class="actions"><button class="act-btn" onclick="like(this)">❤️ <span>1</span></button><button class="act-btn" onclick="tab('chat')">💬 <span>0</span></button></div></div>`);document.getElementById('post-caption').value='';mediaHTML='';document.getElementById('file-preview-text').innerText='📁 Галереядан видео ёки расм танланг';tab('feed')}
+let chats=[{n:"Избранное (Saved)",m:"samo-global.github.io/samo",t:"18:10",f:"saved",u:0},{n:"SAMO News Global",m:"350 тилда овозли таржима фаол!",t:"17:40",f:"channels",u:3},{n:"Азизбек (Дўстим)",m:"Салом, SAMO га ўтдингми?",t:"16:20",f:"personal",u:1}];
+let cf='all',cl="O'zbekcha",mh='';
+function rChats(){const q=document.getElementById('csrch').value.toLowerCase();document.getElementById('ccont').innerHTML=chats.filter(c=>(cf==='all'||c.f===cf)&&c.n.toLowerCase().includes(q)).map(c=>`<div class="citem" onclick="oChat('${c.n}','${c.m}')"><div class="ava">${c.n[0]}</div><div class="cinf"><div class="ctop"><b>${c.n}</b><span style="font-size:11px;color:var(--sub)">${c.t}</span></div><div class="cmsg">${c.m}</div></div>${c.u?`<span class="bdg">${c.u}</span>`:''}</div>`).join('')}
+function sFld(e,f){document.querySelectorAll('.flds span').forEach(s=>s.classList.remove('act'));e.classList.add('act');cf=f;rChats()}
+function oChat(n,m){document.getElementById('clist').style.display='none';document.getElementById('croom').classList.add('open');document.getElementById('rtitle').innerText=n;document.getElementById('msgs').innerHTML=`<div class="msg in">${m}</div>`}
+function cChat(){document.getElementById('croom').classList.remove('open');document.getElementById('clist').style.display='block'}
 function send(){const i=document.getElementById('inp');if(!i.value.trim())return;const d=document.createElement('div');d.className='msg out';d.innerText=i.value;document.getElementById('msgs').appendChild(d);i.value=''}
+async function pickContacts(){if('contacts' in navigator&&'ContactsManager' in window){try{const cs=await navigator.contacts.select(['name','tel'],{multiple:true});cs.forEach(c=>chats.unshift({n:c.name[0]||'Контакт',m:c.tel[0]||'SAMO аъзоси',t:'Ҳозир',f:'personal',u:1}));rChats();tab('chat')}catch(e){}}else{chats.unshift({n:"Ойбек (Контактдан)",m:"Телефон китобидан қўшилди",t:"Ҳозир",f:'personal',u:1});rChats();tab('chat')}}
+function setAppLang(l){const d={uz:{l:"O'zbekcha",f:"Лента",c:"Чатлар",u:"Қўшиш",p:"ID / Созлама"},ru:{l:"Русский",f:"Лента",c:"Чаты",u:"Создать",p:"ID / Настройки"},en:{l:"English",f:"Feed",c:"Chats",u:"Post",p:"ID / Settings"}}[l];cl=d.l;document.getElementById('clang').innerText=d.l;document.getElementById('slang').innerText=d.l+' ›';document.getElementById('nf').innerText=d.f;document.getElementById('nc').innerText=d.c;document.getElementById('nu').innerText=d.u;document.getElementById('np').innerText=d.p;document.querySelectorAll('.plang').forEach(e=>e.innerText=d.l);document.getElementById('lmdl').classList.remove('open')}
+function t2FA(){const e=document.getElementById('fa');e.innerText=e.innerText.includes('Ёқилган')?'Ўчирилган':'Ёқилган ✓'}
+function tab(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('act'));document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('act'));document.getElementById(id).classList.add('act');document.getElementById('b-'+id).classList.add('act')}
+function like(b){b.classList.toggle('liked');b.querySelector('span').innerText=b.classList.contains('liked')?'82.5K':'82.4K'}
+function pFile(){const f=document.getElementById('finp').files[0];if(!f)return;const u=URL.createObjectURL(f);mh=f.type.startsWith('video/')?`<video src="${u}" controls autoplay muted loop></video>`:`<img src="${u}">`;document.getElementById('fprev').innerText='✅ '+f.name}
+function pubPost(){const c=document.getElementById('pcap').value.trim()||'Янги видео!';const m=mh||`<h3>${c}</h3>`;document.getElementById('pcont').insertAdjacentHTML('afterbegin',`<div class="post"><div class="phd"><div class="ava">S</div><div><b>@samo_founder ✅</b><div style="font-size:11px;color:var(--sub)">Ҳозиргина</div></div></div><div class="mbox"><div class="aip">🎙️ <span class="plang">${cl}</span></div>${m}</div><p style="margin-bottom:8px">${c}</p><div class="acts"><button class="abtn" onclick="like(this)">❤️ <span>1</span></button><button class="abtn" onclick="tab('chat')">💬 <span>0</span></button></div></div>`);document.getElementById('pcap').value='';mh='';document.getElementById('fprev').innerText='📁 Галереядан видео ёки расм танланг';tab('feed')}
+rChats();
 </script>
 </body>
 </html>
