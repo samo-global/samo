@@ -2,28 +2,29 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAMO — Global Super-App (350 Languages AI)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SAMO — Global Super-App</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f131c">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-  body { background: #07090e; color: #fff; display: flex; justify-content: center; height: 100vh; overflow: hidden; }
-  .app { width: 100%; max-width: 450px; background: #0f131c; height: 100vh; display: flex; flex-direction: column; position: relative; border-left: 1px solid #1c2230; border-right: 1px solid #1c2230; }
-  .header { padding: 14px 18px; background: rgba(15, 19, 28, 0.95); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1c2230; z-index: 20; }
-  .logo { font-size: 25px; font-weight: 900; background: linear-gradient(45deg, #00f2fe, #4facfe, #f093fb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 1.5px; }
+  body { background: #07090e; color: #fff; display: flex; justify-content: center; height: 100dvh; overflow: hidden; }
+  .app { width: 100%; max-width: 450px; background: #0f131c; height: 100dvh; display: flex; flex-direction: column; position: relative; }
+  .header { padding: 12px 16px; background: #0f131c; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1c2230; flex-shrink: 0; }
+  .logo { font-size: 24px; font-weight: 900; background: linear-gradient(45deg, #00f2fe, #4facfe, #f093fb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .lang-btn { background: rgba(0, 242, 254, 0.12); color: #00f2fe; border: 1px solid rgba(0, 242, 254, 0.35); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .screen { flex: 1; overflow-y: auto; display: none; padding-bottom: 75px; }
+  .screen { flex: 1; overflow-y: auto; display: none; padding-bottom: 85px; }
   .screen.active { display: block; }
   .stories { display: flex; gap: 12px; padding: 12px 15px; overflow-x: auto; border-bottom: 1px solid #1c2230; }
-  .story { text-align: center; min-width: 64px; cursor: pointer; }
-  .ring { width: 58px; height: 58px; border-radius: 50%; padding: 2px; background: linear-gradient(45deg, #f093fb, #f5576c, #00f2fe); margin: 0 auto 4px; }
+  .story { text-align: center; min-width: 62px; cursor: pointer; }
+  .ring { width: 56px; height: 56px; border-radius: 50%; padding: 2px; background: linear-gradient(45deg, #f093fb, #f5576c, #00f2fe); margin: 0 auto 4px; }
   .s-img { width: 100%; height: 100%; border-radius: 50%; background: #1c2230; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; border: 2px solid #0f131c; }
   .story span { font-size: 11px; color: #94a3b8; }
   .post { border-bottom: 1px solid #1c2230; padding: 15px; }
-  .p-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .p-user { display: flex; align-items: center; gap: 10px; }
+  .p-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
   .ava { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #4facfe, #00f2fe); color: #000; display: flex; align-items: center; justify-content: center; font-weight: 800; }
-  .media-box { width: 100%; min-height: 260px; border-radius: 16px; background: linear-gradient(135deg, #161b28, #1e2638); display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden; position: relative; text-align: center; padding: 18px; }
-  .media-box img, .media-box video { width: 100%; max-height: 380px; object-fit: cover; border-radius: 12px; }
+  .media-box { width: 100%; min-height: 230px; border-radius: 16px; background: linear-gradient(135deg, #161b28, #1e2638); display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden; position: relative; text-align: center; padding: 18px; }
+  .media-box img, .media-box video { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; }
   .ai-pill { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.75); padding: 5px 10px; border-radius: 12px; font-size: 11px; color: #00f2fe; border: 1px solid rgba(0,242,254,0.3); }
   .actions { display: flex; gap: 20px; }
   .act-btn { background: none; border: none; color: #cbd5e1; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
@@ -44,11 +45,11 @@
   .prof-ava { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(45deg, #f093fb, #00f2fe); margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; color: #000; }
   .stats { display: flex; justify-content: space-around; margin-top: 15px; }
   .wallet { margin: 15px; padding: 18px; border-radius: 18px; background: linear-gradient(135deg, #161b28, #1e293b); border: 1px solid #2d3a52; }
-  .modal { display: none; position: absolute; inset: 0; background: rgba(7,9,14,0.94); z-index: 50; padding: 20px; flex-direction: column; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(7,9,14,0.95); z-index: 50; padding: 20px; flex-direction: column; }
   .modal.open { display: flex; }
   .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; overflow-y: auto; margin-top: 15px; }
   .l-item { background: #161b28; padding: 10px; border-radius: 10px; font-size: 13px; border: 1px solid #242c3d; cursor: pointer; text-align: center; }
-  .nav { position: absolute; bottom: 0; width: 100%; height: 65px; background: #0f131c; border-top: 1px solid #1c2230; display: flex; justify-content: space-around; align-items: center; }
+  .nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 450px; height: 65px; background: #0f131c; border-top: 1px solid #1c2230; display: flex; justify-content: space-around; align-items: center; z-index: 30; }
   .nav button { background: none; border: none; color: #64748b; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
   .nav button.active { color: #00f2fe; font-weight: 700; }
   .nav span.ico { font-size: 20px; }
@@ -60,7 +61,6 @@
     <div class="logo">SAMO</div>
     <button class="lang-btn" onclick="openLangs()">🌐 <span id="cur-lang">O'zbekcha</span> (350 тил)</button>
   </div>
-
   <div id="feed" class="screen active">
     <div class="stories">
       <div class="story" onclick="tab('upload')"><div class="ring"><div class="s-img">+</div></div><span>Сиз</span></div>
@@ -72,12 +72,10 @@
     <div id="posts-container">
       <div class="post">
         <div class="p-head">
-          <div class="p-user">
-            <div class="ava">SM</div>
-            <div>
-              <div style="font-weight:700; font-size:14px;">SAMO_Global ✅</div>
-              <div style="font-size:11px; color:#64748b;">Дунё бўйлаб • AI Voice Dubbing</div>
-            </div>
+          <div class="ava">SM</div>
+          <div>
+            <div style="font-weight:700; font-size:14px;">SAMO_Global ✅</div>
+            <div style="font-size:11px; color:#64748b;">Дунё бўйлаб • AI Voice Dubbing</div>
           </div>
         </div>
         <div class="media-box">
@@ -94,7 +92,6 @@
       </div>
     </div>
   </div>
-
   <div id="upload" class="screen">
     <div class="upload-box">
       <h3>🎬 Янги Reels ёки Расм юклаш</h3>
@@ -107,7 +104,6 @@
       <button class="primary-btn" onclick="publishPost()">🚀 Дунёга улашиш (350 тил)</button>
     </div>
   </div>
-
   <div id="chat" class="screen">
     <div class="chat-box">
       <div style="padding-bottom:10px; border-bottom:1px solid #1c2230; margin-bottom:10px; display:flex; justify-content:space-between;">
@@ -123,7 +119,6 @@
       </div>
     </div>
   </div>
-
   <div id="profile" class="screen">
     <div class="prof-head">
       <div class="prof-ava">S</div>
